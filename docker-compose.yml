@@ -1,0 +1,20 @@
+services:
+  spotify-connect:
+    build: .
+    container_name: spotify-connect
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      SPEAKER_NAME: ${SPEAKER_NAME:?SPEAKER_NAME is required}
+      AUDIO_BACKEND: ${AUDIO_BACKEND:-alsa}
+      BITRATE: ${BITRATE:-320}
+      INITIAL_VOLUME: ${INITIAL_VOLUME:-80}
+      DEVICE_TYPE: ${DEVICE_TYPE:-speaker}
+      SHUTDOWN_AFTER_SECONDS: ${SHUTDOWN_AFTER_SECONDS:-300}
+    # devices:
+    #   - /dev/snd:/dev/snd
+    volumes:
+      - spotify-cache:/root/.cache/librespot
+
+volumes:
+  spotify-cache:
